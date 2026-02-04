@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEMON RP | Next Gen</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #FF00D966; /* Celeste Neón */
+            --secondary: #0066ff;
+            --bg-dark: #050505;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- Fondo Animado de Partículas --- */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background: radial-gradient(circle at center, #0a1128 0%, #050505 100%);
+        }
+
+        .content-overlay {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- Navbar --- */
+        nav {
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(5px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-logo-img {
+            height: 50px;
+            filter: drop-shadow(0 0 5px var(--primary));
+            transition: 0.3s;
+        }
+        
+        .nav-logo-img:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- Botones Burbuja --- */
+        .btn-bubble {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-bubble:hover {
+            transform: scale(1.08) translateY(-3px);
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 10px 30px rgba(255, 0, 217, 0.4);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 80vh; /* Bajado un poco para compensar el logo */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        /* AJUSTE DEL LOGO GRANDE (MÁS CHICO) */
+        .main-logo {
+            width: 100%;
+            max-width: 200px; /* Tamaño reducido de 480px a 320px */
+            filter: drop-shadow(0 0 30px rgba(255, 0, 217, 0.4));
+            animation: float 10s ease-in-out infinite;
+            margin-bottom: 25px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Efecto de Texto en Movimiento */
+        .moving-text {
+            font-weight: 00;
+            letter-spacing: 8px;
+            color: var(--primary);
+            text-transform: uppercase;
+            animation: slideFade 6s ease-in-out infinite;
+        }
+        
+        @keyframes slideFade {
+            0% {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            50% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+        }
+
+
+
+        @keyframes typing {
+            0% { width: 0; }
+            50% { width: 100%; }
+            100% { width: 0; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #aaa;
+            max-width: 650px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        /* --- Cards --- */
+        .card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            transition: 0.4s;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: var(--primary);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        /* --- Staff Section --- */
+        .staff-img-wrapper {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(45deg, var(--primary), transparent);
+            transition: 0.5s;
+        }
+
+        .staff-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .staff-card:hover .staff-img-wrapper {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 30px var(--primary);
+        }
+
+        .grid-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 80px 10%;
+        }
+
+        .grid-features .card { padding: 45px; text-align: center; }
+        .grid-features i { font-size: 3rem; color: var(--primary); margin-bottom: 25px; }
+
+        .fade-in { animation: fadeIn 1.5s ease; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <div class="content-overlay">
+        <nav>
+            <a href="index.html">
+                <img src="img/logo.png" alt="Logo Nav" class="nav-logo-img">
+            </a>
+            <div style="display: flex; gap: 15px;">
+                <a href="tienda.html" class="btn-bubble"><i class="fa-solid fa-cart-shopping"></i> Tienda</a>
+                <a href="soporte.html" class="btn-bubble"><i class="fa-solid fa-headset"></i> Soporte</a>
+                <a href="normativas.html" class="btn-bubble"><i class="fa-solid fa-book"></i> Normativas</a>
+            </div>
+        </nav>
+
+        <section class="hero fade-in">
+            <img src="img/logo.png" alt="DEMON RP Logo" class="main-logo">
+            
+            <div class="moving-text">DEMON RP</div>
+            
+            <p>Sumergite en una experiencia de rol única. Servidor optimizado, mapeos exclusivos y una comunidad dispuesta a todo. Tu historia comienza hoy.</p>
+            
+            <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+                <a href="fivem://connect/tuip" class="btn-bubble" style="background: var(--primary); color: #ffffff; padding: 18px 45px; font-size: 1rem;">
+                    <i class="fa-solid fa-play"></i> JUGAR AHORA
+                </a>
+                <a href="https://discord.gg/tu-link" class="btn-bubble" style="padding: 18px 45px; font-size: 1rem;">
+                    <i class="fa-brands fa-discord"></i> DISCORD OFICIAL
+                </a>
+            </div>
+        </section>
+
+        <section class="grid-features">
+            <div class="card">
+                <i class="fa-solid fa-microchip"></i>
+                <h3>Optimización</h3>
+                <p>Disfrutá de una fluidez máxima con scripts de última generación optimizados para todo tipo de PC.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-handcuffs"></i>
+                <h3>Rol Serio</h3>
+                <p>Sistemas legales e ilegales balanceados para una convivencia real y competitiva.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-shield-heart"></i>
+                <h3>Staff 24/7</h3>
+                <p>Equipo administrativo siempre presente para resolver tus dudas y problemas en minutos.</p>
+            </div>
+        </section>
+
+        <section style="padding: 100px 10%;">
+            <h2 style="text-align: center; font-size: 2.8rem; margin-bottom: 70px; font-weight: 800;">
+                NUESTRO <span style="color: var(--primary);">STAFF</span>
+            </h2>
+            
+            <div style="display: flex; justify-content: center; gap: 50px; flex-wrap: wrap;">
+                
+                <div class="card staff-card" style="width: 300px; text-align: center; padding: 50px 30px;">
+                    <div class="staff-img-wrapper" style="background: linear-gradient(45deg, #FF00D966, transparent);">
+                        <img src="images/dev.jpg" alt="Developer" class="staff-img">
+                    </div>
+                    <h3 style="font-size: 1.5rem;">NAME</h3>
+                    <div style="margin: 15px 0;">
+                        <span style="background: rgba(88,101,242,0.1); color: #FF00D966; padding: 6px 18px; border-radius: 20px; font-size: 0.75rem; font-weight: 800; letter-spacing: 2px;">FUNDADOR</span>
+                    </div>
+                    <div style="display: flex; justify-content: center; gap: 20px; margin-top: 20px;">
+                        <a href="#" style="color: white; opacity: 0.4; font-size: 1.3rem;"><i class="fab fa-discord"></i></a>
+                        <a href="#" style="color: white; opacity: 0.4; font-size: 1.3rem;"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="card staff-card" style="width: 300px; text-align: center; padding: 50px 30px;">
+                    <div class="staff-img-wrapper" style="background: linear-gradient(45deg, #FF00D966, transparent);">
+                        <img src="images/dev.jpg" alt="Developer" class="staff-img">
+                    </div>
+                    <h3 style="font-size: 1.5rem;">NAME</h3>
+                    <div style="margin: 15px 0;">
+                        <span style="background: rgba(88,101,242,0.1); color: #FF00D966; padding: 6px 18px; border-radius: 20px; font-size: 0.75rem; font-weight: 800; letter-spacing: 2px;">CEO</span>
+                    </div>
+                    <div style="display: flex; justify-content: center; gap: 20px; margin-top: 20px;">
+                        <a href="#" style="color: white; opacity: 0.4; font-size: 1.3rem;"><i class="fab fa-discord"></i></a>
+                        <a href="#" style="color: white; opacity: 0.4; font-size: 1.3rem;"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="card staff-card" style="width: 300px; text-align: center; padding: 50px 30px;">
+                    <div class="staff-img-wrapper" style="background: linear-gradient(45deg, #FF00D966, transparent);">
+                        <img src="images/dev.jpg" alt="Developer" class="staff-img">
+                    </div>
+                    <h3 style="font-size: 1.5rem;">NAME</h3>
+                    <div style="margin: 15px 0;">
+                        <span style="background: rgba(88,101,242,0.1); color: #FF00D966; padding: 6px 18px; border-radius: 20px; font-size: 0.75rem; font-weight: 800; letter-spacing: 2px;">COO-CEO</span>
+                    </div>
+                    <div style="display: flex; justify-content: center; gap: 20px; margin-top: 20px;">
+                        <a href="#" style="color: white; opacity: 0.4; font-size: 1.3rem;"><i class="fab fa-discord"></i></a>
+                        <a href="#" style="color: white; opacity: 0.4; font-size: 1.3rem;"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="card staff-card" style="width: 300px; text-align: center; padding: 50px 30px;">
+                    <div class="staff-img-wrapper" style="background: linear-gradient(45deg, #FF00D966, transparent);">
+                        <img src="images/dev.jpg" alt="Developer" class="staff-img">
+                    </div>
+                    <h3 style="font-size: 1.5rem;">NAME</h3>
+                    <div style="margin: 15px 0;">
+                        <span style="background: rgba(88,101,242,0.1); color: #FF00D966; padding: 6px 18px; border-radius: 20px; font-size: 0.75rem; font-weight: 800; letter-spacing: 2px;">DEVELOPER</span>
+                    </div>
+                    <div style="display: flex; justify-content: center; gap: 20px; margin-top: 20px;">
+                        <a href="#" style="color: white; opacity: 0.4; font-size: 1.3rem;"><i class="fab fa-discord"></i></a>
+                        <a href="#" style="color: white; opacity: 0.4; font-size: 1.3rem;"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <footer style="padding: 60px 40px; text-align: center; color: #ffffff; font-size: 0.9rem; border-top: 1px solid var(--glass-border);">
+            <p>&copy; 2025 DEMON RP - El mejor Roleplay de Argentina.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 90, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#ffffff" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.3, "random": true },
+                "size": { "value": 2, "random": true },
+                "line_linked": { "enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.15, "width": 1 },
+                "move": { "enable": true, "speed": 1, "direction": "none", "random": true, "straight": false, "out_mode": "out", "bounce": false }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": { "onhover": { "enable": true, "mode": "bubble" }, "onclick": { "enable": true, "mode": "push" }, "resize": true },
+                "modes": { "bubble": { "distance": 200, "size": 4, "duration": 2, "opacity": 0.8, "speed": 3 } }
+            },
+            "retina_detect": true
+        });
+    </script>
+</body>
+</html>

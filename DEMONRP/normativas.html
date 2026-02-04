@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEMON RP | Normativas Oficiales</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #FF00D966; --bg: #050505; --glass: rgba(255, 255, 255, 0.03); --border: rgba(255, 255, 255, 0.1); }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg); color: white; font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; overflow-x: hidden; }
+        #particles-js { position: fixed; width: 100%; height: 100%; z-index: 1; }
+        .content { position: relative; z-index: 10; max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+        
+        /* Botón Volver Flotante */
+        .btn-back-float {
+            position: fixed; bottom: 30px; left: 30px; z-index: 1000;
+            background: var(--glass); border: 1px solid var(--border);
+            color: white; padding: 12px 20px; border-radius: 50px;
+            text-decoration: none; font-weight: 700; font-size: 0.9rem;
+            backdrop-filter: blur(10px); transition: 0.3s; display: flex; align-items: center; gap: 10px;
+        }
+        .btn-back-float:hover { border-color: var(--primary); color: var(--primary); transform: translateX(5px); }
+
+        /* Menú de Selección */
+        .nav-menu { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 50px; position: sticky; top: 20px; z-index: 100; }
+        .nav-item { background: rgba(0, 0, 0, 0.8); border: 1px solid var(--border); color: white; padding: 10px 20px; border-radius: 30px; text-decoration: none; font-size: 0.85rem; font-weight: 700; transition: 0.3s; backdrop-filter: blur(10px); }
+        .nav-item:hover { border-color: var(--primary); color: var(--primary); background: var(--glass); }
+
+        .category-title { color: var(--primary); font-size: 1.8rem; font-weight: 800; margin: 60px 0 25px 0; display: flex; align-items: center; gap: 15px; text-transform: uppercase; }
+        .category-title::after { content: ""; height: 2px; background: linear-gradient(90deg, var(--primary), transparent); flex-grow: 1; }
+        .rule-card { background: var(--glass); border: 1px solid var(--border); border-radius: 20px; padding: 25px; margin-bottom: 15px; backdrop-filter: blur(10px); display: flex; gap: 20px; align-items: flex-start; transition: 0.3s; }
+        .rule-card:hover { border-left: 5px solid var(--primary); background: rgba(255,255,255,0.05); }
+        .rule-num { background: var(--primary); color: black; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0; font-size: 0.8rem; }
+        .rule-card h3 { color: var(--primary); margin: 0 0 8px 0; font-size: 1.1rem; }
+        .rule-card p { color: #aaa; line-height: 1.5; font-size: 0.9rem; margin: 0; }
+        .btn-discord { display: inline-block; background: var(--primary); color: black; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 800; transition: 0.3s; }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+    
+    <a href="index.html" class="btn-back-float"><i class="fas fa-arrow-left"></i> VOLVER AL INICIO</a>
+
+    <div class="content">
+        <header style="text-align: center; margin-bottom: 40px;">
+            <h1 style="font-size: 3rem; font-weight: 800; margin-bottom: 10px;">NORMAS <span style="color: var(--primary);">DEMON RP</span></h1>
+            <p style="color: #666;">Selecciona la categoría que deseas consultar</p>
+        </header>
+
+        <nav class="nav-menu">
+            <a href="#fundamentales" class="nav-item">FUNDAMENTALES</a>
+            <a href="#comunicacion" class="nav-item">COMUNICACIÓN</a>
+            <a href="#delictivas" class="nav-item">ACCIONES DELICTIVAS</a>
+            <a href="#jobs" class="nav-item">TRABAJOS (JOBS)</a>
+            <a href="#zonas" class="nav-item">ZONAS</a>
+        </nav>
+
+        <div id="fundamentales" class="category-title"><i class="fas fa-shield-alt"></i> Fundamentales</div>
+        <div class="rule-card">
+            <div class="rule-num">01</div>
+            <div>
+                <h3>VALORAR LA VIDA</h3>
+                <p>Es la regla de oro. Debes actuar como si tu vida fuera única y no arriesgarte innecesariamente.</p>
+            </div>
+        </div>
+
+        <div class="rule-card">
+            <div class="rule-num">02</div>
+            <div>
+                <h3>POWERGAMING (PG)</h3>
+                <p>No se permiten acciones imposibles en la vida real, como hablar estando muerto.</p>
+            </div>
+        </div>
+
+        <div id="comunicacion" class="category-title"><i class="fas fa-comment-dots"></i> Comunicación</div>
+        <div class="rule-card">
+            <div class="rule-num">03</div>
+            <div>
+                <h3>METAGAMING (MG)</h3>
+                <p>Prohibido usar información de Discord o Streams para beneficio de tu personaje.</p>
+            </div>
+        </div>
+
+        <div id="delictivas" class="category-title"><i class="fas fa-skull"></i> Acciones Delictivas</div>
+        <div class="rule-card">
+            <div class="rule-num">04</div>
+            <div>
+                <h3>RDM Y VDM</h3>
+                <p>Prohibido matar sin rol previo o usar vehículos como armas.</p>
+            </div>
+        </div>
+
+        <div id="jobs" class="category-title"><i class="fas fa-tools"></i> Trabajos (Jobs)</div>
+        <div class="rule-card">
+            <div class="rule-num">05</div>
+            <div>
+                <h3>VEHÍCULOS LABORALES</h3>
+                <p>Uso exclusivo para funciones de empresa; prohibido en actos delictivos.</p>
+            </div>
+        </div>
+
+        <div id="zonas" class="category-title"><i class="fas fa-map-marker-alt"></i> Zonas del Mapa</div>
+        <div class="rule-card">
+            <div class="rule-num">06</div>
+            <div>
+                <h3>ZONAS SEGURAS (SAFE ZONES)</h3>
+                <p>Hospitales y Comisarías son zonas libres de conflictos.</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 60px;">
+            <a href="https://discord.gg/vZMRc6rTgx" class="btn-discord">¿DUDAS? ABRE UN TICKET</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS("particles-js", { "particles": { "number": { "value": 40 }, "color": { "value": "#ffffff" }, "opacity": { "value": 0.2 }, "size": { "value": 2 }, "line_linked": { "enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.1 }, "move": { "enable": true, "speed": 1 } } });
+    </script>
+</body>
+</html>
